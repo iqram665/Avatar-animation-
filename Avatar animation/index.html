@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Phoenix - Pure Code Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+
+    <div class="avatar-container">
+        <canvas id="fireCanvas"></canvas>
+        
+        <div class="avatar-wrapper">
+            
+            <div class="ghost-avatar">
+                <svg viewBox="0 0 100 100" class="phoenix-shape">
+                    <path d="M50,15 C40,25 35,45 45,75 C48,80 52,80 55,75 C65,45 60,25 50,15 Z" />
+                    <path d="M48,40 C25,45 15,60 10,80 C25,75 40,65 48,55 Z" />
+                    <path d="M52,40 C75,45 85,60 90,80 C75,75 60,65 52,55 Z" />
+                </svg>
+            </div>
+
+            <div class="main-avatar">
+                <svg viewBox="0 0 100 100" class="phoenix-shape">
+                    <path d="M50,15 C40,25 35,45 45,75 C48,80 52,80 55,75 C65,45 60,25 50,15 Z" />
+                    <path d="M48,40 C25,45 15,60 10,80 C25,75 40,65 48,55 Z" />
+                    <path d="M52,40 C75,45 85,60 90,80 C75,75 60,65 52,55 Z" />
+                </svg>
+            </div>
+            
+            <div class="hand-glow"></div>
+        </div>
+
+        <div class="info-panel">
+            <h4 class="title-top">DUELIST</h4>
+            <h1 class="character-name cursor-scale">PHOENIX</h1>
+            
+            <div class="bio-box">
+                <span class="role-tag">CONTROLLER</span>
+                <p>A PHANTOM OF A MEMORY, PHOENIX HUNTS IN THE SHADOWS. HE RENDERS ENEMIES BLIND, TELEPORTS ACROSS THE FIELD, THEN LETS PARANOIA TAKE HOLD AS HIS FOE SCRAMBLES TO LEARN WHERE HE MIGHT STRIKE NEXT.</p>
+            </div>
+
+            <button class="contract-btn cursor-scale small">VIEW CONTRACT</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

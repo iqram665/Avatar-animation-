@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+body {
+    background-color: #060a0f;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Arial Black', sans-serif;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ff4655;
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 999;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.custom-cursor.grow {
+    width: 65px;
+    height: 65px;
+    background-color: rgba(255, 70, 85, 0.2);
+}
+
+.custom-cursor.grow-small {
+    width: 35px;
+    height: 35px;
+    border-color: #ffffff;
+}
+
+/* Main Container */
+.avatar-container {
+    position: relative;
+    width: 950px;
+    height: 550px;
+    background: #0c1218;
+    border: 1px solid rgba(255, 70, 85, 0.3);
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    overflow: hidden;
+}
+
+#fireCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: screen;
+}
+
+/* Character Holder */
+.avatar-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 45%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SVG Common style of shape */
+.phoenix-shape {
+    width: 100%;
+    height: 100%;
+}
+
+/* Main Avatar Shape */
+.main-avatar {
+    width: 280px;
+    height: 280px;
+    position: relative;
+    z-index: 2;
+    fill: #ff4655;
+    filter: drop-shadow(0 0 20px rgba(255, 70, 85, 0.6));
+    animation: stance 2.5s ease-in-out infinite alternate;
+}
+
+/* Backward Burning Ghost Avatar (Ghost Avatar) */
+.ghost-avatar {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    z-index: 1;
+    fill: #ffb300;
+    mix-blend-mode: screen;
+    opacity: 0.6;
+    animation: ghostFight 2s ease-in-out infinite alternate;
+}
+
+/* Ghost Body Separate Animation */
+@keyframes ghostFight {
+    0% {
+        transform: scale(1) translate(0, 0);
+        filter: blur(2px) drop-shadow(0 0 10px #ff4655);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(1.3) translate(-40px, -20px);
+        filter: blur(8px) drop-shadow(0 0 30px #ff4655);
+        opacity: 0; /* Larger and merges */
+    }
+}
+
+/* Main Avatar Body Motion */
+@keyframes stance {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-10px) scale(1.03); }
+}
+
+/* Hand Fire Glow */
+.hand-glow {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255,179,0,0.9) 0%, rgba(255,70,85,0) 70%);
+    top: 45%;
+    left: 45%;
+    z-index: 4;
+    mix-blend-mode: screen;
+    animation: pulseGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Info Panel */
+.info-panel {
+    width: 55%;
+    color: white;
+    z-index: 5;
+    padding-left: 30px;
+}
+
+.title-top {
+    color: #ff4655;
+    letter-spacing: 5px;
+}
+
+.character-name {
+    font-size: 5.5rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.bio-box {
+    border-left: 3px solid #ff4655;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+}
+
+.role-tag {
+    color: #ffb300;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.bio-box p {
+    font-size: 0.85rem;
+    color: #9f9fa0;
+    line-height: 1.5;
+}
+
+.contract-btn {
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #ff4655;
+    color: white;
+    padding: 12px 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+.contract-btn:hover {
+    background: #ff4655;
+    box-shadow: 0 0 15px #ff4655;
+}
